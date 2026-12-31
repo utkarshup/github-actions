@@ -1,0 +1,14 @@
+name: validate-files
+on: push
+jobs:   
+  validate-files:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone your repository code
+        uses: actions/checkout@v4
+
+      - name: Validate HTML files
+        run: test -f index.html && echo "index.html exists" || echo "index.html does not exist" 
+        
+      - name: Validate JavaScript files
+        run: test -f script.js && echo "script.js exists" || echo "script.js does not exist" 
