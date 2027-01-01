@@ -2,7 +2,7 @@ name: validate-files
 on: push
 jobs:   
   validate-html:
-  needs: first-workflow
+  needs: [first-job, second-job]
     runs-on: ubuntu-latest
     steps:
       - name: Clone your repository code
@@ -13,7 +13,7 @@ jobs:
         
     
   validate-js:
-    needs: second-workflow
+    needs: validate-html
     runs-on: ubuntu-latest
     steps:
       - name: Clone your repository code
