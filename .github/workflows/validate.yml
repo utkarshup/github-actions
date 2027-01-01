@@ -1,7 +1,8 @@
 name: validate-files
 on: push
 jobs:   
-  validate-files:
+  validate-html:
+  needs: first-workflow.yml
     runs-on: ubuntu-latest
     steps:
       - name: Clone your repository code
@@ -10,5 +11,13 @@ jobs:
       - name: Validate HTML files
         run: test -f index.html && echo "index.html exists" 
         
+    
+  validate-js:
+    needs: second-workflow.yml
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone your repository code
+        uses: actions/checkout@v3
+
       - name: Validate JavaScript files
-        run: test -f script.js && echo "script.js exists" 
+        run: test -f script.js && echo "script.js exists"
