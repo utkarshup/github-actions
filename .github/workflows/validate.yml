@@ -1,7 +1,12 @@
 name: validate-files
-on: push
+on: 
+  workflow_run:
+    workflows: ["first-workflow", "second-workflow"]
+    types:
+      - completed
 jobs:   
   validate-html:
+
     runs-on: ubuntu-latest
     steps:
       - name: Clone your repository code
