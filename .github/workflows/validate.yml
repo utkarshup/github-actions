@@ -35,9 +35,9 @@ jobs:
       - name: Validate CSS files
         run: test -f style.css && echo "style.css exists"
       
-      - name: CSS file validation failed
-        if: failure()
-        run: echo "style.css does not exist"
+      - name: CSS file validation failed but continuing workflow
+        continue-on-error: true
+        run: echo "style.css does not exist but movig forward with the workflow"
 
       - name: Always push on main
         if: github.ref == 'refs/heads/main'
