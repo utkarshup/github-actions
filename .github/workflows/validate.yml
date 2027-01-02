@@ -37,9 +37,9 @@ jobs:
         if: failure()
         run: echo "style.css does not exist"
 
-      -name: Always push on main
-      if: github.ref == 'refs/heads/main'
-      run: echo "This is the main branch. Pushing changes to main branch"
+      - name: Always push on main
+        if: github.ref == 'refs/heads/main'
+        run: echo "This is the main branch. Pushing changes to main branch"
 
       - name: Completion message
         if: always()
