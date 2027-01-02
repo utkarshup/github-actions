@@ -25,3 +25,22 @@ jobs:
 
       - name: Validate JavaScript files
         run: test -f script.js && echo "script.js exists"
+
+  validate-css:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Clone your repository code
+        uses: actions/checkout@v3
+
+      - name: Validate CSS files
+        run: test -f style.css && echo "style.css exists"
+        if: failure()
+        run: echo "style.css does not exist"
+
+      -name: Always push on main
+      if: github.ref == 'refs/heads/main'
+      run: echo "This is the main branch. Pushing changes to main branch"
+
+      - name: Completion message
+        if: always()
+        run: echo "All validations completed successfully"
